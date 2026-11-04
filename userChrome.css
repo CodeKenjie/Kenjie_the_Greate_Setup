@@ -1,0 +1,148 @@
+:root {
+    --toolbarbutton-border-radius: 0 !important;
+    --toolbarbutton-inner-padding: 3px !important;
+    --toolbarbutton-outer-padding: 0px !important;
+    --urlbar-container-height: 26px !important;
+    --urlbar-min-height: 26px !important;
+    --urlbar-margin-inline: 0 !important;
+    --chrome-opacity: 1;
+}
+
+:root[uidensity="compact"] {
+    --panel-menuitem-margin-inline: 0;
+    --panel-menuitem-padding-block: 0;
+    --panel-separator-padding-inline: 0;
+}
+
+#main-window,
+#navigator-toolbox,
+#browser {
+    background: transparent !important;
+}
+
+#TabsToolbar {
+    display: none !important;
+}
+
+#sidebar-box {
+    background: transparent !important;
+    --sidebar-box-start-start-radius: 0 !important;
+    --sidebar-box-start-end-radius: 0 !important;
+    padding-inline-start: 0 !important;
+    border-radius: 0 !important;
+}
+
+#sidebar-splitter {
+    width: 0 !important;
+}
+
+.sidebar-splitter {
+    min-width: 0 !important;
+    --splitter-width: 1px !important;
+}
+
+#sidebar-header,
+#sidebar-panel-header {
+    display: none !important;
+}
+
+#nav-bar {
+    background-color: rgba(250, 250, 250, var(--chrome-opacity)) !important;
+    min-height: 0 !important;
+    padding-block: 0 !important;
+    margin-block: 0 !important;
+}
+
+#nav-bar .toolbarbutton-1,
+#nav-bar toolbarbutton,
+#nav-bar .toolbarbutton-menubutton-button,
+#nav-bar .toolbarbutton-menubutton-dropmarker {
+    border-radius: 0 !important;
+    margin-block: 0 !important;
+    padding: 0 !important;
+}
+
+toolbar .toolbaritem-combined-buttons {
+    margin-inline: 0 !important;
+}
+
+.toolbaritem-combined-buttons,
+.toolbaritem-menu-buttons {
+    border-radius: 0 !important;
+}
+
+#nav-bar-customization-target {
+    & > :is(toolbarbutton, toolbaritem):first-child,
+    & > toolbarpaletteitem:first-child > :is(toolbarbutton, toolbaritem) {
+        padding-inline-start: 0 !important;
+    }
+}
+
+#urlbar,
+#urlbar-input-container {
+    min-height: 0 !important;
+    --urlbar-height: 28px !important;
+}
+
+#urlbar-container {
+    flex: 0 1 auto !important;
+    width: 50vw !important;
+    max-width: 1000px !important;
+    margin-inline: auto !important;
+    padding-block: 0 !important;
+    margin-block: 0 !important;
+}
+
+#urlbar-input {
+    text-align: center !important;
+}
+
+.urlbar-background,
+#urlbar[open] > .urlbar-background {
+    border-radius: 0 !important;
+}
+
+.urlbarView,
+.urlbarView-body-outer,
+.urlbarView-body-inner,
+.urlbarView-results,
+.urlbarView-row,
+.urlbarView-row-inner,
+.urlbarView-button {
+    border-radius: 0 !important;
+}
+
+menupopup,
+.menupopup-arrowscrollbox,
+panel,
+.panel-arrowcontent {
+    border-radius: 0.25em !important;
+    --panel-border-radius: 0.25em !important;
+}
+
+#tabbrowser-tabpanels > :not(.split-view-panel) .browserContainer {
+    :root:not([inDOMFullscreen])
+    #tabbrowser-tabbox:not([sidebar-positionend]):is([sidebar-shown], [sidebar-panel-open]) &,
+    :root:not([inDOMFullscreen])
+    #tabbrowser-tabbox[sidebar-positionend][ai-window-open] & {
+        border-radius: 0 !important;
+    }
+}
+
+#navigator-toolbox {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 2147483647 !important;
+
+    transform: translateY(calc(-100% + 3px));
+
+    transition: transform 0.35s cubic-bezier(0.23, 1, 0.32, 1) 300ms !important;
+}
+
+#navigator-toolbox:hover,
+#navigator-toolbox:focus-within {
+    transform: translateY(0);
+    transition: transform 0.35s cubic-bezier(0.23, 1, 0.32, 1) 300ms !important;
+}
