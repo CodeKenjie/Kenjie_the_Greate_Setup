@@ -1,23 +1,13 @@
 :root {
     --toolbarbutton-border-radius: 0 !important;
-    --toolbarbutton-inner-padding: 3px !important;
+    --toolbarbutton-inner-padding: 5px !important;
     --toolbarbutton-outer-padding: 0px !important;
-    --urlbar-container-height: 26px !important;
-    --urlbar-min-height: 26px !important;
+    --urlbar-container-height: 30px !important;
+    --urlbar-min-height: 30px !important;
     --urlbar-margin-inline: 0 !important;
-    --chrome-opacity: 1;
-}
-
-:root[uidensity="compact"] {
     --panel-menuitem-margin-inline: 0;
     --panel-menuitem-padding-block: 0;
     --panel-separator-padding-inline: 0;
-}
-
-#main-window,
-#navigator-toolbox,
-#browser {
-    background: transparent !important;
 }
 
 #TabsToolbar {
@@ -25,20 +15,21 @@
 }
 
 #sidebar-box {
-    background: transparent !important;
     --sidebar-box-start-start-radius: 0 !important;
     --sidebar-box-start-end-radius: 0 !important;
     padding-inline-start: 0 !important;
     border-radius: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
 }
 
-#sidebar-splitter {
-    width: 0 !important;
-}
-
+#sidebar-splitter,
 .sidebar-splitter {
+    --splitter-width: 0 !important;
+    width: 0 !important;
     min-width: 0 !important;
-    --splitter-width: 1px !important;
+    border: none !important;
+    background: none !important;
 }
 
 #sidebar-header,
@@ -47,10 +38,17 @@
 }
 
 #nav-bar {
-    background-color: rgba(250, 250, 250, var(--chrome-opacity)) !important;
     min-height: 0 !important;
     padding-block: 0 !important;
     margin-block: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+#nav-bar,
+#nav-bar-customization-target,
+#nav-bar-overflow-target {
+    align-items: center !important;
 }
 
 #nav-bar .toolbarbutton-1,
@@ -81,7 +79,7 @@ toolbar .toolbaritem-combined-buttons {
 #urlbar,
 #urlbar-input-container {
     min-height: 0 !important;
-    --urlbar-height: 28px !important;
+    --urlbar-height: 30px !important;
 }
 
 #urlbar-container {
@@ -130,19 +128,34 @@ panel,
 }
 
 #navigator-toolbox {
-    position: fixed !important;
-    top: 0;
-    left: 0;
-    right: 0;
+    position: relative !important;
     z-index: 2147483647 !important;
-
-    transform: translateY(calc(-100% + 3px));
-
-    transition: transform 0.35s cubic-bezier(0.23, 1, 0.32, 1) 300ms !important;
+    height: 10px !important;
+    min-height: 0 !important;
+    margin-bottom: -10px !important;
+    overflow: hidden !important;
+    opacity: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    transition: opacity 0.2s ease,
+                margin-bottom 0.2s ease !important;
 }
 
 #navigator-toolbox:hover,
-#navigator-toolbox:focus-within {
-    transform: translateY(0);
-    transition: transform 0.35s cubic-bezier(0.23, 1, 0.32, 1) 300ms !important;
+#navigator-toolbox:focus-within,
+#navigator-toolbox:has(#urlbar[open]),
+#navigator-toolbox:has(#urlbar[focused]),
+#navigator-toolbox:has([open]),
+#navigator-toolbox:has([panelopen]),
+#navigator-toolbox:has([aria-expanded="true"]),
+#navigator-toolbox:has([_moz-menuactive="true"]),
+:root:has(#toolbar-context-menu[state="open"]) #navigator-toolbox,
+:root:has(#toolbar-context-menu[state="showing"]) #navigator-toolbox,
+:root:has(panel[state="open"]) #navigator-toolbox,
+:root:has(panel[panelopen]) #navigator-toolbox,
+:root:has(menupopup[state="open"]) #navigator-toolbox {
+    height: auto !important;
+    margin-bottom: 0 !important;
+    overflow: visible !important;
+    opacity: 1 !important;
 }
