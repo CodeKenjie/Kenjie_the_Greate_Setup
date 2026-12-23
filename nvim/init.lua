@@ -125,7 +125,7 @@ vim.keymap.set( 'n', '<Leader>sv', ':vsplit<CR>')
 vim.keymap.set( 'n', '<Leader>sh', ':split<CR>')
 vim.keymap.set( 'n', '<Leader>se', ':Sex!<CR>')
 vim.keymap.set( 'n', '<Leader>e', ':Ex<CR>')
-vim.keymap.set( 'n', '<Leader>wq', ':update<CR> :source<CR>')
+vim.keymap.set( 'n', '<Leader><Leader>r', ':update<CR> :source<CR>')
 
 -- buffer control keybinds
 vim.keymap.set( 'n', '<Leader>bn', ':bnext<CR>')

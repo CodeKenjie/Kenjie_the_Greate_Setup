@@ -1,6 +1,6 @@
 -- Treesitter Setup
 vim.api.nvim_create_autocmd('FileType', {
-  pattern = { 'lua', 'python', 'javascript', 'c', 'cpp', 'qml', 'html', 'css', 'typescript', 'php' },
+  pattern = { 'lua', 'python', 'javascript', 'c', 'cpp', 'qml', 'html', 'css', 'typescript', 'php', 'markdown', 'markdown_inline' },
   callback = function()
     pcall(vim.treesitter.start)
   end,
@@ -134,7 +134,30 @@ vim.lsp.config('html', {
     },
 })
 
-vim.lsp.enable({ 'lua_ls', 'rust_analyzer', 'clangd', 'ts_ls', 'bashls', 'qmlls6', 'pyright', 'cssls', 'html', 'ruby-lsp', 'intelephense' })
+vim.lsp.config('marksman', {
+    cmd = { 'marksman', 'server'},
+    filetypes = { 'markdown' },
+    root_markers = {
+        '.marksman.toml',
+        '.git'
+    }
+})
+
+vim.lsp.enable({
+    'lua_ls',
+    'rust_analyzer',
+    'clangd',
+    'ts_ls',
+    'bashls',
+    'qmlls6',
+    'pyright',
+    'cssls',
+    'html',
+    'ruby-lsp',
+    'intelephense',
+    'markdownlint-cli2',
+    'marksman'
+})
 
 
 vim.api.nvim_create_autocmd('LspAttach', {
@@ -173,6 +196,17 @@ vim.api.nvim_create_autocmd('LspAttach', {
         vim.keymap.set('n', 'dq', vim.diagnostic.setloclist, opts)
 
     end
+})
+
+vim.api.nvim_create_autocmd('FileType', {
+    pattern = 'php',
+    callback = function()
+        vim.opt_local.expandtab = true
+        vim.opt_local.tabstop = 4
+        vim.opt_local.shiftwidth = 4
+        vim.opt_local.softtabstop = 4
+        vim.opt_local.autoindent = true
+    end,
 })
 
 -- Error auto popup on hover
