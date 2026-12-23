@@ -8,6 +8,9 @@
     --panel-menuitem-margin-inline: 0;
     --panel-menuitem-padding-block: 0;
     --panel-separator-padding-inline: 0;
+    --sb-collapsed: 44px;
+    --sb-expanded: 300px;
+    --sb-speed: 0.2s;
 }
 
 #TabsToolbar {
@@ -38,11 +41,13 @@
 }
 
 #nav-bar {
+    background-color: rgb(255, 255, 255) !important;
     min-height: 0 !important;
     padding-block: 0 !important;
     margin-block: 0 !important;
     border: none !important;
     box-shadow: none !important;
+    height: 32px !important;
 }
 
 #nav-bar,
